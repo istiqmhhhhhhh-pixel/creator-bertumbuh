@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+<base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf5fb">
+  <title>Collaboration — Creator Bertumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="collaboration.css">
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-gate.js"></script>
+  <main class="collab-shell">
+    <header class="collab-top">
+      <a class="collab-brand" href="fitur/lainnya.html"><img src="asset/logo.png" alt="Logo Creator Bertumbuh"><span>Creator Bertumbuh</span></a>
+      <a class="collab-navbar-back" href="fitur/lainnya.html" aria-label="Kembali ke halaman Lainnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+    </header>
+    <div id="collabApp"></div>
+    <nav class="collab-bottom-nav" aria-label="Navigasi Collaboration">
+      <button class="collab-bottom-tab active" type="button" data-action="home" aria-current="page"><small>Home</small></button>
+      <button class="collab-bottom-tab" type="button" data-action="show-list"><small>Daftar Kerjasama</small></button>
+    </nav>
+    <footer>COLLABORATION <span>•</span> CREATE WITH INTENTION</footer>
+  </main>
+  <div class="collab-toast" id="collabToast" role="status" aria-live="polite"></div>
+  <script type="application/x-auth-gated" data-auth-src="collaboration.js"></script>
+</body>
+</html>

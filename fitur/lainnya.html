@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf5fb"><title>Lainnya — Creator Bertumbuh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<base href="../">
+<link rel="stylesheet" href="styles.css">
+<script src="pwa.js" defer></script>
+</head>
+<body data-initial-page="more">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="auth-gate.js"></script>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="dashboard"><img class="brand-mark" src="asset/logo.png" alt="Logo Creator Bertumbuh"><span>Creator<br><b>Bertumbuh</b></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav id="sideNav" aria-label="Navigasi workspace">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Beranda</button>
+      <button class="nav-item" data-page="create"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Buat Konten</button>
+      <button class="nav-item" data-page="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7"/></svg></span>Kalender Konten</button>
+      <button class="nav-item" data-page="bank"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>Bank Konten</button>
+      <button class="nav-item" data-page="templates"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Template Studio</button>
+      <button class="nav-item" data-page="research"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h6m-3-3v6"/></svg></span>Research & Competitor</button>
+      <button class="nav-item" data-page="brand"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8z"/><circle cx="12" cy="12" r="3"/></svg></span>Brand Assets</button>
+      <button class="nav-item" data-page="reminders"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></span>Reminder & Activity</button>
+      <button class="nav-item" data-page="ads"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2l14-6v14L4 13Zm0-2v7a2 2 0 0 0 2 2h2l2-5m8-8a5 5 0 0 1 0 10"/></svg></span>Ads Budgeting</button>
+      <a class="nav-item" href="fitur/collaboration.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m10 13 4-4a3.5 3.5 0 0 1 5 5l-2 2"/><path d="m14 11-4 4a3.5 3.5 0 0 1-5-5l2-2"/></svg></span>Collaboration</a>
+      <button class="nav-item" data-page="more"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Lainnya</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-orbit"></div><p>Plan with intention.<br><b>Create with consistency.</b></p><small>YOUR CREATIVE SPACE</small></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="icon-btn mobile-page-back" data-page="dashboard" aria-label="Kembali ke beranda">‹</button><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button><div class="mobile-brand"><img class="brand-mark" src="asset/logo.png" alt="Logo Creator Bertumbuh"><strong>Creator Bertumbuh</strong></div><div class="crumb" id="crumb">Workspace <span>/</span> Beranda</div><div class="top-actions"><button class="icon-btn" id="topReminder" title="Pengingat" aria-label="Pengingat">♧</button><button class="avatar" type="button" data-page="account" aria-label="Buka akun">B</button></div></header>
+    <section id="pageContent" class="page-content"></section>
+    <footer>CREATOR BERTUMBUH <span>•</span> CREATE WITH INTENTION</footer>
+  </main>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="mobile-nav" aria-label="Navigasi utama">
+  <button class="mobile-tab active" data-page="dashboard" aria-current="page"><span class="tab-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Beranda</small></button>
+  <button class="mobile-tab" data-page="create"><span class="tab-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><small>Buat Konten</small></button>
+  <button class="mobile-tab" data-page="calendar"><span class="tab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7"/></svg></span><small>Kalender</small></button>
+  <button class="mobile-tab" data-page="bank"><span class="tab-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><small>Bank</small></button>
+  <button class="mobile-tab" data-page="more"><span class="tab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><small>Lainnya</small></button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><div class="modal-head"><h2 id="modalTitle">Tambah data</h2><button class="icon-btn" id="modalClose">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script type="application/x-auth-gated" data-auth-src="app.js"></script>
+</body></html>
