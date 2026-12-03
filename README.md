@@ -8,7 +8,7 @@ Jalankan proyek melalui server lokal, misalnya VS Code Live Server, dan buka `in
 Pengguna wajib masuk atau membuat akun sebelum membuka halaman aplikasi. Halaman Masuk/Daftar tersedia di `auth.html`. Email/password dan Google menggunakan Firebase Authentication.
 
 ## Deploy ke Cloudflare Pages
-Proyek ini berupa situs statis tanpa proses build. Hubungkan repository GitHub ke Cloudflare Pages, pilih framework preset **None**, kosongkan build command, dan gunakan direktori root repository sebagai build output directory. Setiap push ke branch produksi akan memicu deploy otomatis.
+Proyek ini berupa situs statis tanpa proses build. Deploy melalui **Cloudflare Pages → Direct Upload** dengan mengunggah isi folder root proyek (termasuk folder `asset/` dan `fitur/`), tanpa `node_modules/` dan `.git/`. Push ke GitHub tidak memicu deploy otomatis; unggah ulang aset ke Pages setelah ada perubahan. Project Pages yang dibuat dengan Direct Upload tidak dapat diubah menjadi Git integration.
 
 Setelah deploy pertama, tambahkan domain `*.pages.dev` atau custom domain aplikasi di Firebase Authentication → Settings → Authorized domains. Tetap batasi Firebase API key berdasarkan referrer dan API di Google Cloud Console.
 
