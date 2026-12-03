@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf5fb">
+  <meta name="description" content="Belajar membuat konten melalui enam materi, dengan satu halaman utuh untuk setiap topik.">
+  <title>Creator Academy — Belajar Bertahap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#173b5b;--ink2:#365d7b;--blue:#dceef8;--blue2:#c8e5f5;--pale:#f4faff;--white:#fff;--line:#d6e9f4;--muted:#7894a9;--shadow:0 12px 35px rgba(38,91,126,.07);--serif:"Plus Jakarta Sans",Arial,sans-serif;--sans:"Plus Jakarta Sans",Arial,sans-serif}
+    body{font-family:var(--sans)}
+    h1,h2,h3,h4,h5,h6{font-family:var(--serif)}
+    button,input,select,textarea{font-family:var(--sans)}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(135deg,#edf7fc,#f8fcff 55%,#e8f4fb);color:var(--ink);font:15px/1.65 var(--sans)}
+    a{color:inherit}
+    button{font:inherit}
+    .wrap{width:min(100% - 28px,1080px);margin:0 auto}
+    .academy-navbar{position:sticky;top:0;z-index:10;display:flex;width:100%;max-width:1080px;height:62px;align-items:center;justify-content:space-between;margin:12px auto 16px;padding:8px 13px;border:1px solid #e3edf4;border-radius:16px;background:rgba(248,252,255,.96);box-shadow:0 6px 18px rgba(38,91,126,.05);backdrop-filter:blur(14px)}
+    .academy-back{display:grid;width:36px;height:36px;flex:0 0 36px;margin-left:auto;place-items:center;border:1px solid #e4edf3;border-radius:50%;background:#fff;color:#55768d;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease}
+    .academy-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .academy-back:hover{border-color:#d4e5ef;background:#edf6fb;color:#176ba5}
+    .academy-back:focus-visible{outline:3px solid #82b8d8;outline-offset:2px}
+    .academy-brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:-.25px;text-decoration:none}
+    .academy-brand img{display:block;width:36px;height:36px;border-radius:10px;object-fit:cover}
+    .hero{position:relative;overflow:hidden;margin-top:24px;padding:clamp(28px,6vw,58px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#dceef8,#eaf5fb 72%,#c8e5f5);box-shadow:var(--shadow)}
+    .hero:after{position:absolute;right:-50px;bottom:-170px;width:330px;height:280px;border:1px solid #75acd055;border-radius:50%;content:"";box-shadow:0 0 0 28px #75acd033,0 0 0 56px #75acd022}
+    .hero-content{position:relative;z-index:1;max-width:680px}
+    .eyebrow{color:#537b99;font-size:10px;font-weight:700;letter-spacing:1.8px}
+    h1,h2,h3,p{margin-top:0}
+    h1{margin:12px 0;font:600 clamp(36px,7vw,62px)/1.08 var(--serif);letter-spacing:-1.3px}
+    .hero h1{color:var(--ink)}
+    .hero p{max-width:590px;margin:0;color:var(--ink2);font-size:clamp(14px,2vw,17px)}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:600 12px var(--sans);text-decoration:none;cursor:pointer;transition:.18s ease}
+    .button:hover,.category-card:hover{transform:translateY(-2px);box-shadow:0 12px 25px #29577918}
+    .button.primary{border-color:var(--blue2);background:var(--blue2);color:var(--ink)}
+    .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 14px}
+    .section-heading h2{margin:0;font:600 24px/1.2 var(--serif)}
+    .section-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+    .category-card{--accent:#287cbd;--tint:var(--pale);position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 24px;align-items:center;gap:11px;min-height:105px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 6px 18px rgba(38,91,126,.04);text-align:left;color:var(--ink);cursor:pointer;transition:.18s ease}
+    .category-card:hover{border-color:var(--blue2)}
+    .category-icon{display:grid;width:44px;height:44px;place-items:center;border:1px solid var(--line);border-radius:13px;background:var(--tint);color:var(--accent);font-size:18px;font-weight:700}
+    .category-copy{min-width:0}
+    .category-copy b{display:block}
+    .category-copy b{font:600 17px/1.2 var(--serif)}
+    .category-arrow{color:#537b99;font-size:22px}
+    .lesson-view{display:none;margin:20px 0 42px}
+    .lesson-view.active{display:block}
+    .lesson-topbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:12px;padding:0 2px}
+    .text-button{padding:7px 0;border:0;background:transparent;color:#537b99;font-size:12px;font-weight:700;cursor:pointer}
+    .text-button:hover{color:#287cbd}
+    .lesson-progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:10px}
+    .progress-track{width:min(30vw,150px);height:6px;overflow:hidden;border-radius:9px;background:var(--blue)}
+    .progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#75acd0,#287cbd);transition:width .2s ease}
+    .slide-card{min-height:320px;padding:clamp(22px,5vw,46px);border:1px solid var(--line);border-radius:20px;background:var(--white);box-shadow:var(--shadow)}
+    .slide-number{display:inline-flex;align-items:center;gap:7px;margin-bottom:17px;color:#748ea5;font-size:10px;font-weight:700;letter-spacing:1.2px}
+    .slide-number span{display:grid;width:29px;height:29px;place-items:center;border-radius:10px;background:var(--blue);color:#287cbd;font-size:11px;letter-spacing:0}
+    .slide-card h2{max-width:720px;margin:0 0 12px;font:600 clamp(26px,4.5vw,38px)/1.2 var(--serif);letter-spacing:-.4px}
+    .slide-card .slide-section-title{margin:-4px 0 18px;color:#287cbd;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+    .slide-card>p{max-width:700px;margin:0;color:var(--ink2);font-size:14px}
+    .slide-content{max-width:760px;color:#365d7b;font-size:14px;line-height:1.7}
+    .slide-content p{margin:0 0 9px}
+    .slide-content h3{margin:17px 0 6px;color:var(--ink);font-size:15px;line-height:1.4}
+    .slide-content ul,.slide-content ol{display:grid;gap:7px;margin:0 0 14px;padding-left:22px}
+    .slide-content li{padding-left:3px}
+    .slide-content strong{color:var(--ink)}
+    .slide-content a{color:#287cbd;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+    .slide-points{display:grid;gap:9px;max-width:730px;margin:21px 0 0;padding:0;list-style:none}
+    .slide-points li{display:flex;gap:10px;align-items:flex-start;color:#365d7b;font-size:13px}
+    .slide-points li:before{content:"";flex:0 0 7px;width:7px;height:7px;margin-top:8px;border-radius:50%;background:#75acd0}
+    .slide-tip{max-width:730px;margin-top:20px;padding:13px 15px;border-left:3px solid #75acd0;border-radius:0 12px 12px 0;background:var(--pale);color:var(--ink2);font-size:12px}
+    .slide-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+    .slide-nav .button{min-width:112px}
+    .slide-dots{display:flex;justify-content:center;gap:6px}
+    .slide-dot{width:7px;height:7px;padding:0;border:0;border-radius:9px;background:#cbdce8;cursor:pointer;transition:width .2s ease,background .2s ease}
+    .slide-dot.active{width:20px;background:#287cbd}
+    .lesson-bottom{display:flex;justify-content:center;margin-top:20px}
+    .lesson-bottom .text-button{padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink2)}
+    .page-footer{display:flex;justify-content:center;padding:0 0 26px}
+    .page-footer a{color:#287cbd;font-size:12px;font-weight:600;text-decoration:none}
+    .page-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+    .lesson-complete{display:none;margin-top:12px;padding:13px 15px;border:1px solid #dcefe4;border-radius:14px;background:#f3fbf5;color:#39744f;font-size:12px}
+    .lesson-complete.active{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    @media(max-width:600px){
+      .wrap{width:min(100% - 28px,1080px)}
+      .academy-navbar{margin-bottom:16px}
+      .hero{margin-top:0;padding:25px 20px;border-radius:20px}
+      .hero:after{right:-170px}
+      h1{font-size:38px}
+      .hero p{font-size:13px}
+      .hero-actions{margin-top:17px}
+      .hero-actions .button{flex:1}
+      .section-heading{align-items:flex-start;margin-top:23px}
+      .section-heading h2{font-size:21px}
+      .section-heading p{font-size:10px}
+      .category-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+      .category-card{grid-template-columns:34px minmax(0,1fr) 13px;gap:7px;min-height:94px;padding:10px 8px;border-radius:15px}
+      .category-icon{width:34px;height:34px;border-radius:11px;font-size:17px}
+      .category-copy b{font-size:13px}
+      .category-arrow{font-size:17px}
+      .lesson-topbar{justify-content:flex-start}
+      .lesson-progress{width:100%;justify-content:space-between}
+      .progress-track{flex:0 1 36%}
+      .slide-card{min-height:350px;padding:22px 18px;border-radius:19px}
+      .slide-card h2{font-size:27px}
+      .slide-card>p{font-size:12px}
+      .slide-points{gap:8px;margin-top:17px}
+      .slide-points li{font-size:11px}
+      .slide-tip{font-size:11px}
+      .slide-nav .button{min-width:90px;padding:8px 10px;font-size:10px}
+      .slide-dot{width:6px;height:6px}
+      .slide-dot.active{width:16px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-gate.js"></script>
+  <div class="wrap">
+    <nav class="academy-navbar" aria-label="Navigasi Creator Academy">
+      <a class="academy-brand" href="index.html?page=more"><img src="asset/logo.png" alt="Logo Creator Bertumbuh"><span>Creator Bertumbuh</span></a>
+      <a class="academy-back" href="index.html?page=more" aria-label="Kembali ke halaman Lainnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+    </nav>
+    <main>
+      <section class="hero" id="academyHome">
+        <div class="hero-content">
+          <div class="eyebrow">CREATOR ACADEMY · RUANG BELAJAR KREATOR</div>
+          <h1>Belajar berkarya dengan percaya diri</h1>
+          <p>Selamat datang! Pilih materi lalu baca tiap topik bernomor secara utuh dalam satu halaman. Gulir untuk membaca, kemudian lanjutkan ke topik berikutnya.</p>
+          <div class="hero-actions"><a class="button primary" href="#kategori">Jelajahi pembelajaran <span aria-hidden="true">&nbsp;↓</span></a><button class="button" type="button" onclick="startLearning(0)">Mulai dari awal</button></div>
+        </div>
+      </section>
+      <section id="kategori" aria-labelledby="categoryHeading">
+        <div class="section-heading"><div><h2 id="categoryHeading">Pilih perjalanan belajarmu</h2><p>Enam materi, dengan satu halaman utuh untuk setiap topik.</p></div></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+      <section class="lesson-view" id="lessonView" aria-live="polite">
+        <div class="lesson-topbar"><div class="lesson-progress"><span id="slideCount"></span><span class="progress-track"><span id="progressBar"></span></span></div></div>
+        <article class="slide-card" id="slideCard"></article>
+        <div class="slide-nav"><button class="button" id="prevSlide" type="button" onclick="moveSlide(-1)">← Sebelumnya</button><div class="slide-dots" id="slideDots" aria-label="Pilih slide"></div><button class="button primary" id="nextSlide" type="button" onclick="moveSlide(1)">Berikutnya →</button></div>
+        <div class="lesson-complete" id="lessonComplete"><span>Topik selesai. Bagus, satu langkah sudah kamu pelajari!</span><button class="text-button" type="button" onclick="showHome()">Pilih topik lain →</button></div>
+        <div class="lesson-bottom"><button class="text-button" type="button" onclick="showHome()">← Semua kategori</button></div>
+      </section>
+    </main>
+  </div>
+  <script type="application/x-auth-gated" data-auth-src="academy-materials.js"></script>
+  <script type="application/x-auth-gated">
+    const previewCategories=[
+      {icon:"◎",title:"Mulai Jadi Content Creator",description:"Bangun fondasi, temukan arah, dan pahami siapa yang ingin kamu jangkau.",slides:[
+        {title:"Selamat memulai perjalanan kreator",body:"Menjadi kreator dimulai dari gagasan yang ingin dibagikan dan kemauan untuk belajar. Kamu tidak perlu menunggu perlengkapan lengkap atau merasa ahli lebih dulu.",points:["Konten bisa berupa video, foto, tulisan, audio, atau carousel.","Tidak semua kreator harus tampil di depan kamera.","Mulai dari kemampuan dan alat yang sudah tersedia."],tip:"Fokus awalnya bukan terkenal, melainkan membuat sesuatu yang berguna atau bermakna."},
+        {title:"Apa yang dilakukan seorang kreator?",body:"Kreator merancang dan membagikan materi digital untuk memberi informasi, hiburan, edukasi, pengalaman, atau inspirasi kepada orang lain.",points:["Ada kreator edukasi, gaya hidup, ulasan, hiburan, kecantikan, dan bisnis.","Satu akun dapat memadukan beberapa cara bercerita.","Identitas dan topikmu boleh berkembang seiring pengalaman."]},
+        {title:"Tentukan alasanmu",body:"Tujuan memberi arah saat pertumbuhan terasa lambat. Pikirkan perubahan atau manfaat yang ingin kamu hadirkan melalui konten.",points:["Berbagi pengetahuan atau pengalaman.","Membangun komunitas, identitas profesional, atau usaha.","Membuka peluang kerja sama atau penghasilan sebagai tujuan jangka panjang."],tip:"Pilih satu tujuan utama untuk memandu keputusan kontenmu saat ini."},
+        {title:"Temukan topik yang bisa kamu tekuni",body:"Topik yang kuat biasanya menghubungkan ketertarikanmu, hal yang mampu kamu bagikan, dan kebutuhan calon penonton.",points:["Apa yang kamu senangi atau ingin terus pelajari?","Pengalaman apa yang dapat menjadi pelajaran untuk orang lain?","Pertanyaan atau kesulitan apa yang sering dialami audiens?"]},
+        {title:"Kenali calon audiens",body:"Semakin jelas gambaran orang yang ingin kamu bantu, semakin mudah memilih contoh, bahasa, dan masalah yang relevan.",points:["Bayangkan aktivitas dan kebutuhan sehari-hari mereka.","Cari tahu tujuan atau kendala yang ingin mereka atasi.","Gunakan pertanyaan dan respons audiens untuk memperbarui pemahamanmu."]},
+        {title:"Bangun karakter yang terasa autentik",body:"Personal brand adalah kesan yang terbentuk dari topik, cara berkomunikasi, tampilan, dan nilai yang kamu bawa.",points:["Pilih gaya bicara yang nyaman: hangat, informatif, santai, atau tegas.","Gunakan elemen visual yang konsisten dan mudah dikenali.","Jaga nilai seperti kejujuran, kejelasan, atau kemudahan belajar."]},
+        {title:"Pilih satu platform utama",body:"Setiap platform punya kebiasaan audiens dan format yang menonjol. Mulai dari tempat yang paling sesuai dengan topik dan kapasitasmu.",points:["Instagram kuat untuk konten visual, Stories, dan interaksi komunitas.","TikTok berfokus pada video pendek dan penemuan konten.","YouTube cocok untuk video singkat maupun pembahasan mendalam.","Facebook dapat mendukung video, informasi, dan komunitas."]},
+        {title:"Rapikan profil supaya mudah dipahami",body:"Saat orang membuka akunmu, mereka sebaiknya dapat menangkap siapa kamu dan manfaat mengikuti kontenmu.",points:["Gunakan foto atau logo yang jelas dan mudah dikenali.","Pilih username dan nama profil yang mudah dibaca.","Tulis bio singkat tentang topik, manfaat, dan langkah berikutnya."]},
+        {title:"Belajar tanpa terjebak perbandingan",body:"Perlengkapan sempurna, angka pengikut, dan tren bukan satu-satunya ukuran kemajuan. Beri ruang untuk mencoba sebelum mengubah arah.",points:["Uji topik dalam beberapa konten sebelum menilai kecocokannya.","Jadikan kreator lain inspirasi, bukan tolok ukur diri.","Pilih ritme kecil yang bisa kamu jaga."]},
+        {title:"Latihan: tulis fondasi akunmu",body:"Rangkum arah awal dalam beberapa keputusan sederhana. Kamu dapat menyesuaikannya setelah mulai mendapat pengalaman.",points:["Tulis alasan berkarya dan satu topik utama.","Gambarkan siapa audiensmu dan kebutuhannya.","Pilih gaya komunikasi dan satu platform prioritas.","Buat draf nama profil serta bio singkat."],tip:"Setelah itu, buat satu konten perkenalan sederhana dengan bahasamu sendiri."}
+      ]},
+      {icon:"✧",title:"Belajar Membuat Konten",description:"Dari ide dan pesan utama hingga format, naskah, publikasi, dan evaluasi.",slides:[
+        {title:"Konten bernilai punya tujuan",body:"Konten tidak harus viral untuk berarti. Tentukan manfaat apa yang ingin diterima penonton sebelum memilih format dan menyusun materinya.",points:["Edukasi membantu memahami atau melakukan sesuatu.","Inspirasi membagikan sudut pandang dan pengalaman.","Hiburan memberi pengalaman menyenangkan; promosi mengenalkan solusi yang relevan."]},
+        {title:"Temukan ide dari kebutuhan nyata",body:"Ide dapat berasal dari hal sehari-hari. Amati apa yang ditanyakan atau dialami orang yang ingin kamu jangkau.",points:["Kumpulkan masalah dan pertanyaan audiens.","Ambil pelajaran dari proses atau pengalamanmu.","Amati topik ramai sebagai pemantik, bukan bahan untuk disalin.","Pelajari karya kreator lain untuk memahami format dan respons."]},
+        {title:"Atur tema dengan pilar konten",body:"Pilar adalah kelompok tema yang membuat akun tetap punya fokus sekaligus memberi ruang variasi.",points:["Tentukan beberapa tema yang dekat dengan topik akun.","Contoh produktivitas: pengelolaan waktu, kebiasaan, alat bantu, pengalaman.","Kembangkan beberapa ide berbeda dari tiap tema."]},
+        {title:"Cocokkan pesan dengan format",body:"Pilih bentuk yang paling membantu menyampaikan pesan—bukan semata-mata karena sebuah format sedang populer.",points:["Single post: pengumuman atau satu gagasan ringkas.","Carousel: penjelasan dan langkah yang berurutan.","Video pendek: demonstrasi, cerita, atau tips cepat.","Story: percakapan, jajak pendapat, dan kabar singkat."]},
+        {title:"Buka dengan hook yang relevan",body:"Kalimat atau visual pembuka memberi alasan untuk menyimak. Pastikan isi benar-benar memenuhi harapan yang kamu bangun.",points:["Mulai dari pertanyaan atau masalah yang spesifik.","Tunjukkan manfaat atau sudut pandang yang akan dibahas.","Hindari klaim berlebihan yang tidak didukung konten."]},
+        {title:"Rangkai naskah video",body:"Kerangka singkat membantu penyampaian tetap jelas tanpa harus menghafal seluruh kata.",points:["Hook untuk menarik perhatian dengan jujur.","Konteks masalah agar penonton merasa terhubung.","Isi berupa langkah atau informasi utama.","Penutup merangkum pesan dan memberi ajakan yang wajar."]},
+        {title:"Buat carousel yang mudah diikuti",body:"Bagi pembahasan menjadi bagian kecil agar setiap halaman membawa satu langkah atau gagasan.",points:["Mulai dengan topik yang jelas.","Susun isi dalam urutan yang masuk akal.","Akhiri dengan rangkuman atau pertanyaan.","Gunakan teks ringkas dan visual yang membantu pemahaman."]},
+        {title:"Caption, CTA, dan storytelling",body:"Teks pendamping dapat menambah konteks, sedangkan ajakan membantu mengarahkan respons yang relevan.",points:["Susun caption dengan pembuka, penjelasan, dan penutup.","Pilih CTA sesuai tujuan: komentar, simpan, bagikan, atau kunjungi tautan.","Cerita dapat memakai alur situasi, tantangan, proses, dan pelajaran."]},
+        {title:"Periksa kualitas sebelum publikasi",body:"Pemeriksaan singkat membantu memastikan konten siap dipahami dan dibagikan dengan aman.",points:["Pastikan informasi akurat dan mudah dibaca atau didengar.","Periksa ejaan, visual, caption, dan kesesuaian format.","Hormati privasi serta hak penggunaan gambar dan audio."]},
+        {title:"Latihan: siapkan konten pertamamu",body:"Gunakan satu ide untuk menjalani alur kerja sederhana dari perencanaan sampai evaluasi.",points:["Pilih tema dan tiga ide yang sesuai audiens.","Kembangkan satu ide menjadi naskah atau kerangka carousel.","Tulis caption dan ajakan yang selaras dengan tujuan.","Tinjau respons setelah terbit, lalu catat satu hal untuk dicoba."],tip:"Buat versi yang cukup jelas untuk dibagikan; perbaikan dapat dilakukan pada konten berikutnya."}
+      ]},
+      {icon:"▤",title:"Mengenal Platform Media Sosial",description:"Pahami karakter platform, rekomendasi konten, metrik, dan peluang monetisasi.",slides:[
+        {title:"Pilih platform dengan tujuan",body:"Instagram, TikTok, dan YouTube punya format dan pengalaman audiens yang berbeda. Memahami ciri utamanya membantu memilih tempat untuk mulai.",points:["Instagram: feed, Reels, Stories, pesan, dan fitur insight.","TikTok: video pendek, halaman rekomendasi, LIVE, dan alat kreator.","YouTube: Shorts, video panjang, channel, dan analytics."]},
+        {title:"Kenali fitur utama Instagram",body:"Instagram menggabungkan konten visual dan percakapan komunitas dalam beberapa format.",points:["Feed untuk foto, single post, dan carousel.","Reels untuk video pendek; Stories untuk update dan interaksi.","Live untuk siaran langsung; pesan untuk percakapan.","Insight dapat membantu membaca jangkauan dan interaksi."]},
+        {title:"Kenali fitur utama TikTok",body:"TikTok menempatkan video sebagai format utama, dengan rekomendasi yang dapat mempertemukan konten dan penonton baru.",points:["Halaman rekomendasi menyesuaikan berbagai sinyal minat.","Video, LIVE, dan alat kreator tersedia sesuai fitur akun.","Komentar dapat menjadi sumber pertanyaan serta ide baru."]},
+        {title:"Kenali fitur utama YouTube",body:"YouTube mendukung video singkat maupun pembahasan panjang yang dapat ditemukan kembali oleh penonton.",points:["Shorts untuk video pendek; video panjang untuk penjelasan mendalam.","Studio membantu mengelola channel dan membaca analytics.","Perhatikan judul, thumbnail, suara, dan retensi penonton."]},
+        {title:"Algoritma bukan tombol viral",body:"Sistem rekomendasi tiap platform berbeda dan terus berubah. Tidak ada rumus sederhana yang menjamin sebuah unggahan akan tersebar luas.",points:["Minat penonton dan informasi dalam konten dapat membantu pencocokan.","Respons dan waktu menonton dapat menjadi beberapa sinyal.","Posting setiap hari atau memakai banyak hashtag bukan jaminan viral.","Akun kecil pun dapat menemukan audiens yang sesuai."]},
+        {title:"Pahami metrik dengan konteks",body:"Analytics memberi petunjuk tentang apa yang terjadi, bukan penilaian mutlak atas kualitas dirimu atau akun.",points:["Reach: jumlah akun unik yang terjangkau.","Views atau impressions: penayangan menurut definisi platform.","Engagement: interaksi; ER perlu menyebut basis hitungnya.","Watch time dan retention: durasi serta ketahanan tontonan."]},
+        {title:"Pilih platform dan sesuaikan format",body:"Mulai dari satu platform prioritas. Satu ide dapat diolah ulang untuk beberapa tempat, tetapi sesuaikan penyampaian dan formatnya.",points:["Carousel dapat diadaptasi menjadi video tips singkat.","Pembahasan lengkap dapat dikembangkan menjadi video panjang.","Perhatikan durasi, ukuran, gaya, dan kebiasaan audiens tiap platform."]},
+        {title:"Kenali monetisasi dengan hati-hati",body:"Peluang penghasilan dapat berasal dari brand, affiliate, produk sendiri, atau program platform yang tersedia.",points:["Fitur dan kelayakan berbeda menurut akun, wilayah, dan kebijakan.","Jumlah pengikut saja tidak memastikan akun memenuhi syarat.","Cek ketentuan terbaru melalui pusat bantuan resmi platform."],tip:"Latihan: pilih satu platform utama, tujuanmu, format yang ingin dicoba, dan alasan pilihanmu."}
+      ]},
+      {icon:"▶",title:"Produksi Konten",description:"Buat versi sederhana dengan alat yang sudah kamu punya.",slides:[
+        {title:"Pilih format yang terasa mudah",body:"Video pendek, carousel, foto dengan caption, atau story—pilih format yang sesuai dengan pesan dan kemampuanmu saat ini.",points:["Jelaskan langkah? Coba video pendek atau carousel.","Bagikan cerita? Foto dengan caption bisa cukup.","Tidak ada format yang wajib untuk semua topik."]},
+        {title:"Siapkan produksi seperlunya",body:"Peralatan sederhana sudah cukup untuk mulai. Prioritaskan pesan yang jelas, suara yang mudah didengar, dan tampilan yang nyaman dilihat.",points:["Cari cahaya yang cukup dan latar yang tidak mengganggu.","Tulis poin penting agar proses merekam lebih ringan.","Buat beberapa konten dalam satu sesi jika nyaman."]},
+        {title:"Cek sebelum terbit",body:"Luangkan waktu sejenak untuk memastikan konten mudah dipahami dan aman untuk dibagikan.",points:["Periksa fakta, ejaan, dan tautan.","Pastikan informasi pribadi atau orang lain tidak terbuka tanpa izin.","Gunakan gambar, musik, dan materi yang memang boleh kamu pakai."]},
+        {title:"Sederhana tetap bernilai",body:"Konten tidak harus terlihat sempurna agar berguna. Buat versi yang cukup jelas, terbitkan saat siap, dan gunakan pengalaman itu untuk belajar.",points:["Fokus pada satu perbaikan kecil setiap kali.","Minta masukan dari orang yang kamu percaya.","Jangan bandingkan proses awalmu dengan hasil akhir orang lain."]}
+      ]},
+      {icon:"◷",title:"Konsistensi & Kalender",description:"Bangun ritme yang realistis dan atur waktu pembuatan.",slides:[
+        {title:"Konsisten bukan berarti setiap hari",body:"Ritme terbaik adalah jadwal yang masih bisa kamu pertahankan di tengah aktivitas lain. Mulai dari frekuensi kecil dan evaluasi setelah beberapa minggu.",points:["Contoh: satu konten setiap minggu.","Pilih hari untuk mencari ide dan hari untuk produksi.","Kurangi frekuensi bila jadwal mulai terasa membebani."]},
+        {title:"Pecah pekerjaan menjadi langkah kecil",body:"Membuat konten terasa lebih ringan jika tidak dilakukan sekaligus. Pisahkan ide, naskah, produksi, dan publikasi.",points:["Kumpulkan ide dalam satu sesi singkat.","Siapkan kerangka sebelum merekam.","Sisihkan waktu untuk memeriksa dan menjadwalkan."]},
+        {title:"Gunakan kalender sebagai pengingat",body:"Kalender membantu melihat beban kerja dan menjaga variasi topik. Jadwal boleh berubah—fungsi utamanya adalah membantumu merencanakan.",points:["Catat judul sementara, format, dan tanggal target.","Sisakan ruang untuk istirahat atau perubahan rencana.","Pindahkan jadwal bila perlu, tanpa menganggapnya gagal."]},
+        {title:"Tantangan ringan 7 hari",body:"Gunakan kegiatan ini sebagai pemantik, bukan target wajib. Kerjakan satu langkah setiap hari atau sesuaikan dengan waktumu.",points:["Hari 1–2: tentukan arah dan pilih tiga pilar.","Hari 3–4: tulis lima ide dan pilih satu pesan utama.","Hari 5–6: buat draf, periksa, lalu terbitkan jika siap.","Hari 7: catat pelajaran dan pilih langkah berikutnya."]}
+      ]},
+      {icon:"↗",title:"Evaluasi & Tumbuh",description:"Pelajari respons audiens tanpa terpaku pada satu angka.",slides:[
+        {title:"Pilih metrik sesuai tujuan",body:"Angka membantu memberi petunjuk, tetapi tiap metrik menjawab pertanyaan yang berbeda. Lihat metrik yang sesuai dengan tujuan kontenmu.",points:["Tayangan memberi gambaran jangkauan.","Waktu tonton dapat memberi petunjuk tentang daya tarik isi.","Komentar, simpanan, atau klik bisa menunjukkan respons dan manfaat."]},
+        {title:"Cari pola, bukan satu angka viral",body:"Satu postingan tidak selalu mewakili seluruh perjalanan akun. Bandingkan beberapa konten dengan format atau tema serupa.",points:["Apa yang sama dari konten yang audiens responsi?","Apakah topik, pembuka, atau formatnya berpengaruh?","Apa yang bisa diuji lagi tanpa menyalin mentah-mentah?"]},
+        {title:"Lakukan satu eksperimen kecil",body:"Gunakan hasil pengamatan untuk menentukan langkah berikutnya. Ubah satu hal dalam satu waktu agar kamu tahu apa yang sedang diuji.",points:["Coba pembuka berbeda untuk tema yang serupa.","Uji durasi atau format yang lain.","Catat hasil dan konteksnya, lalu evaluasi beberapa minggu kemudian."]},
+        {title:"Rayakan progres yang nyata",body:"Pertumbuhan kreator tidak hanya terlihat dari angka. Kejelasan pesan, kebiasaan yang terjaga, dan keberanian mencoba juga merupakan kemajuan.",points:["Simpan catatan tentang hal yang sudah kamu pelajari.","Apresiasi proses, tidak hanya hasil akhir.","Pilih satu langkah kecil yang ingin dilakukan berikutnya."],tip:"Belajar adalah proses berulang: buat, amati, pelajari, lalu coba lagi."}
+      ]}
+    ];
+    const categories=[...window.academySourceLessons,...previewCategories.slice(window.academySourceLessons.length)];
+    let activeCategory=0,activeSlide=0;
+    const categoryGrid=document.getElementById("categoryGrid"),lessonView=document.getElementById("lessonView");
+    categoryGrid.innerHTML=categories.map((category,index)=>`<button class="category-card" type="button" onclick="startLearning(${index})"><span class="category-icon" aria-hidden="true">${index+1}</span><span class="category-copy"><b>${escapeAcademyHtml(category.title)}</b></span><span class="category-arrow" aria-hidden="true">›</span></button>`).join("");
+    function startLearning(index){activeCategory=index;activeSlide=0;document.getElementById("academyHome").hidden=true;document.getElementById("kategori").hidden=true;lessonView.classList.add("active");renderSlide();window.scrollTo({top:0,behavior:"smooth"})}
+    function showHome(){lessonView.classList.remove("active");document.getElementById("academyHome").hidden=false;document.getElementById("kategori").hidden=false;document.getElementById("lessonComplete").classList.remove("active");window.scrollTo({top:0,behavior:"smooth"})}
+    function moveSlide(direction){const slides=categories[activeCategory].slides;activeSlide=Math.max(0,Math.min(slides.length-1,activeSlide+direction));renderSlide();revealLessonPage()}
+    function revealLessonPage(){document.getElementById("lessonView").scrollIntoView({block:"start",behavior:"smooth"})}
+    function escapeAcademyHtml(value){
+      return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function renderAcademyMarkdown(source){
+      const inline=value=>escapeAcademyHtml(value)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g,"<em>$1</em>");
+      return source.trim().split(/\n{2,}/).map(block=>{
+        const output=[];
+        let paragraph=[],listType="",listItems=[];
+        const flushParagraph=()=>{if(paragraph.length){output.push(`<p>${paragraph.map(inline).join("<br>")}</p>`);paragraph=[];}};
+        const flushList=()=>{if(listItems.length){output.push(`<${listType}>${listItems.map(item=>`<li>${inline(item)}</li>`).join("")}</${listType}>`);listItems=[];listType="";}};
+        for(const line of block.split("\n")){
+          const bullet=line.match(/^[-*]\s+(.+)$/);
+          const numbered=line.match(/^\d+[.)]\s+(.+)$/);
+          const heading=line.match(/^#{1,4}\s+(.+)$/);
+          if(bullet||numbered){
+            flushParagraph();
+            const nextType=bullet?"ul":"ol";
+            if(listType&&listType!==nextType)flushList();
+            listType=nextType;
+            listItems.push((bullet||numbered)[1]);
+          }else{
+            flushList();
+            if(heading){flushParagraph();output.push(`<h3>${inline(heading[1])}</h3>`);}
+            else paragraph.push(line);
+          }
+        }
+        flushParagraph();
+        flushList();
+        return output.join("");
+      }).join("");
+    }
+    function renderSlide(){
+      const category=categories[activeCategory],slide=category.slides[activeSlide],complete=activeSlide===category.slides.length-1;
+      const topicMatch=slide.title.match(/^(\d+)\./);
+      const numberedTopics=category.slides.filter(item=>/^\d+\./.test(item.title));
+      const pageLabel=numberedTopics.length?(topicMatch?`Topik ${topicMatch[1]} dari ${numberedTopics.length}`:slide.title):`Slide ${activeSlide+1} dari ${category.slides.length}`;
+      document.getElementById("slideCount").textContent=`${category.title} · ${pageLabel}`;
+      document.getElementById("progressBar").style.width=`${((activeSlide+1)/category.slides.length)*100}%`;
+      const lessonHeading=slide.title.match(/^(Pendahuluan|Penutup)$/i)
+        ? `<h2>${String(activeCategory+1).padStart(2,"0")}. ${escapeAcademyHtml(slide.title.toLocaleLowerCase("id-ID"))}</h2>`
+        : `<h2>${escapeAcademyHtml(slide.title)}</h2>`;
+      document.getElementById("slideCard").innerHTML=
+        lessonHeading+
+        (slide.content
+          ? `<div class="slide-content">${renderAcademyMarkdown(slide.content)}</div>`
+          : `<p>${escapeAcademyHtml(slide.body)}</p>${slide.points?`<ul class="slide-points">${slide.points.map(point=>`<li>${escapeAcademyHtml(point)}</li>`).join("")}</ul>`:""}${slide.tip?`<div class="slide-tip"><b>Catatan:</b> ${escapeAcademyHtml(slide.tip)}</div>`:""}`);
+      document.getElementById("prevSlide").disabled=activeSlide===0;
+      document.getElementById("prevSlide").style.opacity=activeSlide===0?".5":"1";
+      document.getElementById("nextSlide").textContent=complete?"Ulangi topik ↺":"Berikutnya →";
+      document.getElementById("nextSlide").onclick=()=>goToSlide(complete?0:activeSlide+1);
+      document.getElementById("lessonComplete").classList.toggle("active",complete);
+      const dotStart=Math.max(0,Math.min(activeSlide-3,category.slides.length-7));
+      document.getElementById("slideDots").innerHTML=category.slides.slice(dotStart,dotStart+7).map((item,offset)=>{const index=dotStart+offset,match=item.title.match(/^(\d+)\./),label=match?`topik ${match[1]}`:item.title;return `<button class="slide-dot ${index===activeSlide?"active":""}" type="button" aria-label="Buka ${escapeAcademyHtml(label)}" aria-current="${index===activeSlide?"step":"false"}" onclick="goToSlide(${index})"></button>`}).join("");
+    }
+    function goToSlide(index){activeSlide=index;renderSlide();revealLessonPage()}
+    document.addEventListener("keydown",event=>{if(!lessonView.classList.contains("active"))return;if(event.key==="ArrowRight")moveSlide(1);if(event.key==="ArrowLeft")moveSlide(-1);if(event.key==="Escape")showHome()});
+  </script>
+</body>
+</html>

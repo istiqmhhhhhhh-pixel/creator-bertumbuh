@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef5fb">
+  <meta name="description" content="Buat dan bagikan media kit serta Rate Card kreatormu.">
+  <title>Rate Card — Creator Bertumbuh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rate-card.css">
+</head>
+<body>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-gate.js"></script>
+  <div class="rate-shell">
+    <header class="rate-top"><a class="rate-brand" href="index.html?page=more"><img src="asset/logo.png" alt="Logo Creator Bertumbuh"> Creator Bertumbuh</a><a class="rate-back" href="index.html?page=more" aria-label="Kembali ke halaman Lainnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a></header>
+    <main>
+      <section class="rate-screen" id="homeScreen">
+        <div class="rate-welcome"><div class="rate-eyebrow">YOUR CREATOR MEDIA KIT</div><h1>Rate Card Kerja Sama</h1><p>Profil, paket kerja sama, dan rate card untuk brand atau partner.</p></div>
+        <button class="profile-tile" id="editProfileFromHome" type="button" aria-label="Edit profil kreator">
+          <span class="profile-cover" id="homeProfilePhoto"></span>
+          <span class="profile-details"><strong id="homeProfileName"></strong><span id="homeProfileBio"></span><span class="profile-socials" id="homeProfileSocials"></span></span>
+          <span class="profile-card-side"><span class="active-pill">Aktif</span><span class="profile-card-arrow" aria-hidden="true">›</span></span>
+        </button>
+        <button class="rate-primary create-button" id="editFromHome" type="button">＋ Buat / Edit Rate Card</button>
+        <div class="rate-home-actions">
+          <a class="rate-secondary" href="index.html?page=rateCalculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg>Buka Rate Card Price Calculator</a>
+          <button class="rate-secondary" type="button" id="downloadHomePdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>Unduh PDF</button>
+        </div>
+        <section class="active-rates">
+          <header class="active-rates-heading"><h2>Rate Card Aktif</h2><button class="view-all-rates" id="viewAllRates" type="button">Lihat Semua <span aria-hidden="true">→</span></button></header>
+          <div class="active-rates-grid" id="activeRates"></div>
+        </section>
+        <nav class="rate-home-nav" aria-label="Navigasi utama">
+          <button class="rate-home-tab active" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Home</small></button>
+          <button class="rate-home-tab" id="openMyRateCard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 16h5"/></svg><small>My Rate Card</small></button>
+          <a class="rate-home-tab" href="index.html?page=rateCalculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><small>Kalkulator</small></a>
+        </nav>
+      </section>
+
+      <section class="rate-screen editor-screen" id="editorScreen" hidden>
+        <div class="editor-heading"><div class="rate-eyebrow">MEDIA KIT BUILDER</div><h1>Edit Rate Card</h1><p>Perbarui profil, audiens, harga, dan informasi kerja sama.</p></div>
+        <form id="rateForm">
+          <section class="editor-section" id="profileEditor"><div class="section-title"><span>01</span><div><h2>Informasi Profil</h2><p>Kenalkan dirimu dengan singkat dan profesional.</p></div></div>
+            <div class="profile-fields"><label class="photo-field"><span class="photo-field-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="m8 6 1.5-2h5L16 6"/><circle cx="12" cy="13.5" r="3.5"/></svg>Foto profil</span><input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp"><span class="photo-help">Pilih foto · otomatis dioptimalkan</span></label><div class="profile-inputs">
+              <label>Nama kreator<input name="name" maxlength="80" placeholder="Nama kreator"></label>
+              <label>Username media sosial<input name="username" maxlength="100" placeholder="@username · Instagram / TikTok"></label>
+              <label class="full">Bio / deskripsi singkat<textarea name="bio" rows="3" maxlength="350" placeholder="Ceritakan fokus konten dan siapa yang kamu bantu."></textarea></label>
+              <label>Email / kontak kerja sama<input name="email" type="email" maxlength="120" placeholder="halo@email.com"></label>
+              <label>Link media sosial<input name="socialUrl" type="url" maxlength="240" placeholder="https://instagram.com/username"></label>
+            </div></div>
+          </section>
+          <section class="editor-section" id="audienceEditor"><div class="section-title"><span>02</span><div><h2>Data Audiens</h2><p>Tambahkan statistik terkini yang ingin dilihat brand.</p></div></div>
+            <div class="editor-grid audience-fields">
+              <label>Instagram Followers<input name="instagram" type="number" min="0" step="1" placeholder="0"></label>
+              <label>TikTok Followers<input name="tiktok" type="number" min="0" step="1" placeholder="0"></label>
+              <label>YouTube Subscribers<input name="youtube" type="number" min="0" step="1" placeholder="0"></label>
+              <label>Engagement Rate (%) <small>Opsional</small><input name="engagement" type="number" min="0" max="100" step="0.1" placeholder="Contoh: 4.5"></label>
+              <label class="full">Demografi audiens <small>Opsional</small><textarea name="demographics" rows="2" maxlength="220" placeholder="Contoh: 72% perempuan · usia 18–34 · Indonesia"></textarea></label>
+            </div>
+          </section>
+          <section class="editor-section" id="pricesEditor"><div class="section-title"><span>03</span><div><h2>Harga Kerja Sama</h2><p>Atur harga awal per layanan. Nilai 0 akan ditampilkan sebagai “Hubungi untuk harga”.</p></div></div>
+            <div class="price-fields" id="priceFields"></div>
+          </section>
+          <section class="editor-section" id="extrasEditor"><div class="section-title"><span>04</span><div><h2>Informasi Tambahan</h2><p>Jelaskan ketentuan dan manfaat kerja sama.</p></div></div>
+            <div class="editor-grid">
+              <label class="full">Ketentuan kerja sama<textarea name="terms" rows="3" maxlength="500" placeholder="Waktu pengerjaan, revisi, pembayaran, atau ketentuan lainnya."></textarea></label>
+              <label class="full">Fasilitas yang didapat brand<textarea name="benefits" rows="3" maxlength="400" placeholder="Contoh: copywriting sederhana, materi sesuai brief, insight setelah tayang."></textarea></label>
+              <label class="full">Catatan dan kontak<textarea name="notes" rows="2" maxlength="300" placeholder="Catatan tambahan untuk calon partner."></textarea></label>
+            </div>
+          </section>
+          <div class="editor-footer"><button class="rate-secondary" type="button" data-back>Batal</button><button class="rate-primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Simpan Perubahan</button></div>
+        </form>
+      </section>
+
+      <section class="rate-screen preview-screen" id="previewScreen" hidden>
+        <article class="media-kit" id="mediaKit"></article>
+        <div class="preview-actions"><button class="rate-secondary" id="previewEditBottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/></svg>Edit Data</button><button class="rate-primary" id="previewDownload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>Unduh PDF</button></div>
+        <p class="pdf-hint">PDF akan diunduh ke perangkat. Buka dari folder Unduhan—tidak perlu mencetak.</p>
+        <nav class="rate-home-nav" aria-label="Navigasi utama">
+          <button class="rate-home-tab" id="previewHomeNav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Home</small></button>
+          <button class="rate-home-tab active" id="previewMyRateCardNav" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 16h5"/></svg><small>My Rate Card</small></button>
+          <a class="rate-home-tab" href="index.html?page=rateCalculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><small>Kalkulator</small></a>
+        </nav>
+      </section>
+    </main>
+  </div>
+  <div class="rate-toast" id="rateToast" role="status" aria-live="polite"></div>
+  <script type="application/x-auth-gated" data-auth-src="asset/vendor/jspdf.umd.min.js"></script>
+  <script type="application/x-auth-gated" data-auth-src="rate-card.js"></script>
+</body>
+</html>

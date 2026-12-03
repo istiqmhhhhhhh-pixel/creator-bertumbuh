@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f8ff">
+<title>Aktivasi Lisensi - Creator Bertumbuh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="license-gate" aria-labelledby="licenseTitle">
+  <section class="license-card">
+    <div class="license-brand">
+      <img src="asset/logo.png" alt="">
+      <div><strong>Creator Bertumbuh</strong><span>Verifikasi akun</span></div>
+    </div>
+    <div class="license-icon" aria-hidden="true">✓</div>
+    <span class="license-eyebrow">Aktivasi akun</span>
+    <h1 id="licenseTitle">Masukkan kode lisensi</h1>
+    <p class="license-description">Kode lisensi diperlukan untuk mengaktifkan akun ini. Setelah berhasil, kode tidak perlu dimasukkan lagi pada akun ini.</p>
+    <form id="licenseForm" class="license-form">
+      <label for="licenseCode">Kode lisensi</label>
+      <input id="licenseCode" name="licenseCode" type="text" autocomplete="off" maxlength="24" placeholder="TULIS KODE DISINI" required>
+      <button class="license-submit" type="submit">Aktifkan akun</button>
+    </form>
+    <p id="licenseError" class="license-error" role="alert"></p>
+    <a class="license-buy-link" href="https://lynk.id/istiqmhhhhhhh/glg4AXq" target="_blank" rel="noopener noreferrer">Belum punya kode? Dapatkan kode di sini</a>
+    <button id="licenseLogout" class="license-logout" type="button">Keluar</button>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="license.js"></script>
+</body>
+</html>
